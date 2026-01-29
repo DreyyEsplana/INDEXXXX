@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Web Layout</title>
+
+    <style>
+        /* Container */
+        .container {
+            display: flex;
+            width: 100%;
+        }
+
+        /* Article */
+        article {
+            padding: 20px;
+            width: 70%;
+            background-color: pink;
+            min-height: 300px;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 30%;
+            background: skyblue;
+            padding: 20px;
+        }
+
+        .sidebar ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            padding: 10px;
+            text-decoration: none;
+            color: black;
+        }
+
+        .sidebar ul li a:hover {
+            background: red;
+            color: white;
+        }
+
+        /* Top Navigation */
+        ul.nav {
+            display: flex;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            background-color: blue;
+        }
+
+        ul.nav li a {
+            display: block;
+            color: white;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+
+        ul.nav li a:hover {
+            background-color: skyblue;
+            color: black;
+        }
+
+        /* Header */
+        header {
+            background-color: skyblue;
+            padding: 5px;
+            text-align: center;
+            font-size: 35px;
+            color: white;
+        }
+
+        /* Footer */
+        footer {
+            background-color: skyblue;
+            padding: 5px;
+            text-align: center;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+<header>
+    <h2>SDIHS</h2>
+    <h3 style="font-size:18px;">Santo Domingo Integrated High School</h3>
+</header>
+
+<!-- TOP NAVIGATION -->
+<ul class="nav">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Activities</a></li>
+    <li><a href="#">Assessment</a></li>
+    <li><a href="#">About</a></li>
+</ul>
+
+<section>
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <nav class="sidebar">
+            <ul>
+                <li><a href="#" onclick="loadContent('content')">Content</a></li>
+                <li><a href="#" onclick="loadContent('performance')">Performance Standard</a></li>
+                <li><a href="#" onclick="loadContent('standard')">Content Standard</a></li>
+                <li><a href="#" onclick="loadContent('competencies')">Learning Competencies</a></li>
+                <li><a href="#" onclick="loadContent('objectives')">Objectives</a></li>
+            </ul>
+        </nav>
+
+        <!-- MAIN CONTENT -->
+        <article id="content">
+            <h2>Welcome</h2>
+            <p>Click the menu on the left to view different sections.</p>
+        </article>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 SDIHS</p>
+</footer>
+
+<script>
+function loadContent(section) {
+    const content = document.getElementById("content");
+
+    if (section === "content") {
+        content.innerHTML = `
+        <h2>Content</h2>
+        <p>
+        A word processing system is a software application or set of tools designed to create, edit, format, store, and print text-based documents. </p> <br>
+        <p>
+        1. Page Breaks
+A page break is a marker in a document that tells the word processor to end the current page and begin a new one. It control the layout of your document by starting new sections or chapters on a fresh page. </p> <br>
+        <p>
+        2. Auto Tables of Contents
+An automatic table of contents (TOC) is a list of the headings and subheadings in a document, automatically generated and updated by the word processor. It help readers navigate the document easily. </p> <br>
+        <p>
+        3. Mail Merge
+ Mail merge is a feature that allows you to create personalized documents (like letters, envelopes, or labels) for multiple recipients using a data source (like a spreadsheet or database). It helps to send out mass communications with personalized information. </p> <br>
+         <p>
+        4. References
+References are citations to sources used in a document, providing credit to the original authors and allowing readers to find the sources. It helps to avoid plagiarism and support your arguments with evidence.
+        </p>`;
+    }
+
+    else if (section === "performance") {
+        content.innerHTML = `
+        <h2>Performance Standard</h2>
+        <p>
+        The learners convert number systems in practical scenarios
+        </p>`;
+    }
+
+    else if (section === "standard") {
+        content.innerHTML = `
+        <h2>Content Standard</h2>
+        <p>
+        Demonstrate an understanding of using productivity software
+        </p>`;
+    }
+
+    else if (section === "competencies") {
+        content.innerHTML = `
+        <h2>Learning Competencies</h2>
+        <p>
+        Create word documents with page breaks, auto tables of contents, mail merge, and references
+        </p>`;
+    }
+
+    else if (section === "objectives") {
+        content.innerHTML = `
+        <h2>Objectives</h2>
+        <p>
+        At the end of this lesson, you are expected to: </p> <br>
+        <p>
+         1. Cite examples of open-source word processing software. </p> <br>
+         <p>
+        2. Discuss the functions of page breaks, auto tables, mail merge, and referencing in word processing software. </p> <br>
+         <p>
+       3. Use page breaks, auto tables of contents, mail merge, and references in creating Word document. </p> <br>
+         <p>
+   4. Appreciate the use of page breaks, auto tables of contents, mail merge, and references.
+        </p>`;
+    }
+}
+</script>
+
+</body>
+</html>
